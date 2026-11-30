@@ -47,6 +47,35 @@ Both the API and the frontend are redeployed automatically on every push to `mai
 - Springdoc OpenAPI (Swagger UI)
 - Docker
 
+## Technical Decisions
+
+### DTOs with MapStruct
+The API receives and returns DTOs, never JPA entities. This way I don't expose sensitive data, and the API and the database can change independently: for example, the `hours` column is exposed as `weeklyHours`. MapStruct generates the mapping code at compile time, so I don't have to write it by hand.
+
+**Cost:** MapStruct maps fields by name. If the names don't match, it still compiles and the field ends up `null`, with only an "unmapped target property" warning. I ran into this bug with `hours` / `weeklyHours`.
+
+### Stateless JWT authentication
+After login, the backend returns a token signed with `JWT_SECRET`, and the server doesn't store any session. The API runs on a free Render plan that sleeps and restarts, so in-memory sessions would log everyone out on every restart. Also, the frontend and backend are on different domains, and a token in the `Authorization` header works across domains without extra cookie configuration.
+
+**Cost:** a token can't be revoked. If it's stolen, it works until it expires. Mitigation: a short expiration time (1 hour in production), which is safer but makes users log in more often.
+
+### Business rules in the service layer
+Business rules live in the service layer, following the Single Responsibility Principle: controllers only receive requests and delegate. The frontend can be bypassed with tools like Postman or curl, so the rules must be enforced in the backend. It also lets me test them in isolation with unit tests.
+
+**Cost:** some validations are duplicated in the frontend (for example, the minimum weekly hours), to give users instant feedback.
+
+### `@Transactional(readOnly = true)` at class level
+Services are annotated with `@Transactional(readOnly = true)` at class level, and methods that create, update or delete override it with `@Transactional`. A transaction guarantees consistency: either all changes are saved or none (rollback). `readOnly = true` tells Hibernate that no changes will be made, so it skips dirty checking, and it prevents accidental writes in read methods.
+
+**Cost:** if I forget `@Transactional` on a write method, it inherits `readOnly = true` and the changes may be silently lost or fail.
+
+### What I would do differently
+- **Refresh tokens:** short-lived access tokens without forcing users to log in again.
+- **`unmappedTargetPolicy = ReportingPolicy.ERROR`** in MapStruct, so an unmapped field breaks the build instead of becoming `null` at runtime.
+- **Database migrations with Flyway** instead of `ddl-auto=update` in production.
+- **Deploy only when tests pass**, connecting the CI workflow with the deployment.
+- **Integration tests** (`@WebMvcTest`, `@DataJpaTest`) in addition to unit tests.
+
 ## Getting Started
 
 ### Prerequisites
@@ -214,6 +243,12 @@ mvn test
 Covered rules:
 - Enrollments: duplicate enrollment, enrollment date before the student's enrollment date, grade range validation, automatic status from the grade (including the 5.0 boundary) and deletion of graded enrollments
 - Deletion of students, teachers, courses and subjects with related records
+
+
+## Project History
+
+The first version of the backend was developed locally and pushed to GitHub in a single commit. Since then, changes have been committed incrementally.
+
 
 ## License
 
