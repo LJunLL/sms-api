@@ -85,14 +85,14 @@ public class DemoDataSeeder implements CommandLineRunner {
         Subject multimedia = createSubject("Multimedia Development", "UI/UX and multimedia applications", 6, john, dam2);
         Subject webServices = createSubject("Web Services", "REST APIs and web services development", 8, sarah, dam2);
 
-        Student carlos = createStudent("12345678A", "Carlos", "Garcia", "carlos.garcia@student.com", "611111111", "2000-05-15", "2023-09-01");
-        Student maria = createStudent("23456789B", "Maria", "Lopez", "maria.lopez@student.com", "622222222", "2001-03-22", "2023-09-01");
-        Student juan = createStudent("34567890C", "Juan", "Martinez", "juan.martinez@student.com", "633333333", "1999-11-08", "2023-09-01");
-        Student ana = createStudent("45678901D", "Ana", "Sanchez", "ana.sanchez@student.com", "644444444", "2002-07-30", "2023-09-01");
-        Student luis = createStudent("56789012E", "Luis", "Fernandez", "luis.fernandez@student.com", "655555555", "2000-01-12", "2024-09-01");
-        Student laura = createStudent("67890123F", "Laura", "Gomez", "laura.gomez@student.com", "666666666", "2003-02-18", "2024-09-01");
-        Student pablo = createStudent("78901234G", "Pablo", "Ruiz", "pablo.ruiz@student.com", "677777777", "2001-09-05", "2024-09-01");
-        Student elena = createStudent("89012345H", "Elena", "Torres", "elena.torres@student.com", "688888888", "2002-12-27", "2024-09-01");
+        Student carlos = createStudent("12345678Z", "Carlos", "Garcia", "carlos.garcia@student.com", "611111111", "2000-05-15", "2023-09-01");
+        Student maria = createStudent("23456789D", "Maria", "Lopez", "maria.lopez@student.com", "622222222", "2001-03-22", "2023-09-01");
+        Student juan = createStudent("34567890V", "Juan", "Martinez", "juan.martinez@student.com", "633333333", "1999-11-08", "2023-09-01");
+        Student ana = createStudent("45678901G", "Ana", "Sanchez", "ana.sanchez@student.com", "644444444", "2002-07-30", "2023-09-01");
+        Student luis = createStudent("56789012B", "Luis", "Fernandez", "luis.fernandez@student.com", "655555555", "2000-01-12", "2024-09-01");
+        Student laura = createStudent("67890123B", "Laura", "Gomez", "laura.gomez@student.com", "666666666", "2003-02-18", "2024-09-01");
+        Student pablo = createStudent("78901234X", "Pablo", "Ruiz", "pablo.ruiz@student.com", "677777777", "2001-09-05", "2024-09-01");
+        Student elena = createStudent("89012345E", "Elena", "Torres", "elena.torres@student.com", "688888888", "2002-12-27", "2024-09-01");
 
         // DAM 1, curso 2023: notas ya puestas
         createEnrollment(carlos, programming, 8.5, "2023-09-01");

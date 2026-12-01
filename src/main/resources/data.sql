@@ -25,11 +25,11 @@ INSERT INTO subjects (name, description, hours, teacher_id, course_id) VALUES
 
 -- Students
 INSERT INTO students (dni, name, last_name, email, phone, birthday, enrollment_date) VALUES
-('12345678A', 'Carlos', 'Garcia', 'carlos.garcia@student.com', '611111111', '2000-05-15', '2023-09-01'),
-('23456789B', 'Maria', 'Lopez', 'maria.lopez@student.com', '622222222', '2001-03-22', '2023-09-01'),
-('34567890C', 'Juan', 'Martinez', 'juan.martinez@student.com', '633333333', '1999-11-08', '2023-09-01'),
-('45678901D', 'Ana', 'Sanchez', 'ana.sanchez@student.com', '644444444', '2002-07-30', '2023-09-01'),
-('56789012E', 'Luis', 'Fernandez', 'luis.fernandez@student.com', '655555555', '2000-01-12', '2024-09-01');
+('12345678Z', 'Carlos', 'Garcia', 'carlos.garcia@student.com', '611111111', '2000-05-15', '2023-09-01'),
+('23456789D', 'Maria', 'Lopez', 'maria.lopez@student.com', '622222222', '2001-03-22', '2023-09-01'),
+('34567890V', 'Juan', 'Martinez', 'juan.martinez@student.com', '633333333', '1999-11-08', '2023-09-01'),
+('45678901G', 'Ana', 'Sanchez', 'ana.sanchez@student.com', '644444444', '2002-07-30', '2023-09-01'),
+('56789012B', 'Luis', 'Fernandez', 'luis.fernandez@student.com', '655555555', '2000-01-12', '2024-09-01');
 
 -- Users (admin is created by DataSeeder on startup)
 INSERT INTO users (username, email, password) VALUES
