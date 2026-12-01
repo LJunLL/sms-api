@@ -3,7 +3,7 @@ package com.studentmanagement.sms_api;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
+@SpringBootTest(properties = "spring.ai.model.chat=none")
 class SmsApiApplicationTests {
 
 	@Test
