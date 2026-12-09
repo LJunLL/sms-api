@@ -1,0 +1,11 @@
+Alumno;Documento;Correo electrónico;Tlf;F. nacimiento
+"Pérez Gómez, Lucía";11223344B;lucia.perez@mail.com;611 222 333;14/02/2005
+Martín Ruiz Sánchez;22334455Y;MARTIN.RUIZ@MAIL.COM;622333444;2004-09-30
+"López Díaz, Sergio";33445566A;sergio.lopez@mail.com;633444555;03/05/2003
+"García, Carlos";12345678Z;carlos.otro@mail.com;644555666;15/05/2000
+"Navarro Gil, Paula";44556677L;paula.navarro@mail.com;655666777;21/11/2004
+"Navarro Gil, Paula";44556677L;paula.navarro2@mail.com;655666777;21/11/2004
+"Romero Vidal, Hugo";55667788Z;;666777888;07/07/2005
+"Castro Moreno, Irene";66778899D;irene.castro@mail.com;677888999;1 de marzo de 2006
+
+TOTAL;8 alumnos;;;
