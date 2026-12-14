@@ -42,7 +42,7 @@ public class StudentServiceImpl implements StudentService {
     @Override
     @Transactional
     public StudentResponseDto create(StudentRequestDto dto) {
-        if(studentRepository.existsByDni(dto.getDni()) || studentRepository.existsByEmail(dto.getEmail()) ){
+        if(studentRepository.existsByDni(dto.getDni()) || studentRepository.existsByEmailIgnoreCase(dto.getEmail()) ){
             throw new DuplicateResourceException("DNI or Email already exists");
         }
         return studentMapper.toResponseDto(studentRepository.save(studentMapper.toEntity(dto)));

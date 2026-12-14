@@ -87,7 +87,7 @@ public class StudentImportServiceImpl implements StudentImportService {
 
             if(email != null) {
                 String emailKey = email.toLowerCase();
-                if(studentRepository.existsByEmail(emailKey)) {
+                if(studentRepository.existsByEmailIgnoreCase(emailKey)) {
                     isDuplicate = true;
                     errors.add("email | Already exists");
                 }else if(emailSeen.contains(emailKey)) {

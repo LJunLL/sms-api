@@ -131,7 +131,7 @@ class StudentImportServiceImplTest {
                 "611222333", "2005-02-14", null);
 
         when(aiExtractor.extract(anyString())).thenReturn(List.of(extracted));
-        when(studentRepository.existsByEmail("lucia@mail.com")).thenReturn(true);
+        when(studentRepository.existsByEmailIgnoreCase("lucia@mail.com")).thenReturn(true);
 
         // Act
         ImportPreviewResponseDto result = service.preview(csvFile("student;email\nLucía;lucia@mail.com"), ENROLLMENT_DATE);
