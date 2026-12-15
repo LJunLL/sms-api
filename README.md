@@ -47,6 +47,45 @@ Both the API and the frontend are redeployed automatically on every push to `mai
 - Springdoc OpenAPI (Swagger UI)
 - Docker
 
+## AI-assisted student import (local only)
+
+Demo video in the [frontend README](https://github.com/LJunLL/sms-frontend#screenshots).
+
+Instead of creating students one by one, an admin can upload a messy CSV
+(different column orders, dates written in words, extra rows) and import
+all students at once.
+
+### How it works
+
+1. The file is checked (extension, encoding, size, max rows).
+2. Gemini (via Spring AI) **only extracts** the data into a fixed structure.
+   It never decides what is valid, and the file content is treated as data,
+   never as instructions.
+3. My code validates every row (DNI, email, dates) and detects duplicates
+   both in the database and inside the file itself.
+4. The admin sees a **preview** with each row marked as VALID, INVALID or
+   DUPLICATE. Nothing is saved until they **confirm**.
+
+### Why it's disabled in the live demo
+
+The feature calls a paid external API, which doesn't fit a public demo.
+In production, it is turned off (`app.ai.enabled=false`) and the endpoint
+returns `503 Service Unavailable`.
+
+### Running it locally
+
+Set the `GEMINI_API_KEY` environment variable and run with the `dev` profile:
+
+​```properties
+app.ai.enabled=true
+spring.ai.google.genai.api-key=${GEMINI_API_KEY}
+spring.ai.google.genai.chat.options.model=gemini-3.5-flash-lite
+spring.ai.google.genai.chat.options.temperature=0
+​```
+
+Temperature is set to 0 so the extraction is as deterministic as possible.
+A sample file is included in `samples/import-students.csv`.
+
 ## Technical Decisions
 
 ### DTOs with MapStruct
