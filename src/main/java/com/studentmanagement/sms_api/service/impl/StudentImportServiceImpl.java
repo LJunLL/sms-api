@@ -130,11 +130,13 @@ public class StudentImportServiceImpl implements StudentImportService {
 
         for(int i = 0; i < students.size(); i++) {
             StudentRequestDto s = students.get(i);
-            List<String> errors = validationErrors(s);
 
             if(s == null){
+                failedRows.add(buildRow(i + 1, s, List.of("This row is empty"), ImportRowStatus.INVALID));
                 continue;
             }
+
+            List<String> errors = validationErrors(s);
 
             if(!errors.isEmpty()) {
                 failedRows.add(buildRow(i+1, s, errors, ImportRowStatus.INVALID));
